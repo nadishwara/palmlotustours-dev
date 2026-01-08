@@ -49,7 +49,7 @@ export default function MegaMenu() {
 
   return (
     // REMOVE the relative div with hover handlers - Just return the dropdown content
-    <div className="absolute left-1/2 transform -translate-x-1/2 mt-2 w-[800px] text-black bg-amber-100 rounded-lg shadow-lg border border-gray-200 z-50">
+    <div className="absolute left-1/2 transform -translate-x-1/2 mt-2 w-[800px] text-black bg-violet-0 rounded-lg shadow-lg border border-gray-200 z-50">
       <div className="p-6">
         {/* HEADER */}
         <div className="mb-6">
