@@ -14,8 +14,9 @@ export default function NavigationBar() {
 
   // Define menu items
   const menuItems = [
+    
     { name: "HOME", href: "/" },
-    { name: "WHY PALM LOTUS", href: "/why-Palm Lotus" },
+    { name: "WHY PALM LOTUS", href: "/about" },
     { name: "DESTINATION SRI LANKA", href: "/destination-sri-lanka", hasPlus: true },
     { name: "GET INSPIRED", href: "/get-inspired" },
   ];
