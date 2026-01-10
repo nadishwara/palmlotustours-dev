@@ -14,7 +14,7 @@ interface ImageSectionProps {
     title: string;
     body: string;
   };
-  movementDistance?: number;
+  movementDistance?: number; // Add custom movement per section
 }
 
 function ImageSection({ 
@@ -27,14 +27,16 @@ function ImageSection({
     title: "text-gray-100",
     body: "text-gray-400"
   },
-  movementDistance = 80
+  movementDistance = 80 // Default movement
 }: ImageSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   
+  // Use the updated hook - SIMPLER parameters
   const { style } = useScrollAnimation({
     containerRef,
-    movementDistance,
-    startOffset: 0.25,
+    movementDistance, // Pixels to move
+    startOffset: 0.25, // Start when 25% visible
+    smoothness: 2
   });
 
   return (
@@ -42,36 +44,28 @@ function ImageSection({
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-start lg:items-center gap-8 lg:gap-12`}>
           
-          {/* FIXED: Image Container */}
+          {/* Image Container with GPU optimizations */}
           <div 
             ref={containerRef}
-            className="relative w-full lg:w-1/2 max-w-[90vw] sm:max-w-[500px] h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden rounded-lg bg-gray-800/20" // Added background
+            className="relative w-full lg:w-1/2 max-w-[90vw] sm:max-w-[500px] h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden rounded-lg"
           >
-            {/* FIXED: Add position relative and proper sizing */}
-            <div className="relative w-full h-full">
-              <div 
-                className="absolute inset-0"
-                style={style}
-              >
-                <Image
-                  src={imageSrc}
-                  alt={title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 90vw, (max-width: 768px) 80vw, 500px"
-                  priority
-                  onError={(e) => {
-                    console.error(`Failed to load image: ${imageSrc}`);
-                    (e.target as HTMLImageElement).style.backgroundColor = '#4a5568';
-                  }}
-                />
-              </div>
+            {/* The moving image wrapper */}
+            <div 
+              className="absolute inset-0 will-change-transform"
+              style={style}
+            >
+              <Image
+                src={imageSrc}
+                alt={title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 90vw, (max-width: 768px) 80vw, 500px"
+                priority={true}
+              />
             </div>
             
-            {/* Optional: Add loading state */}
-            <div className="absolute inset-0 flex items-center justify-center bg-gray-800/30 animate-pulse">
-              <span className="text-white/60 text-sm">Loading image...</span>
-            </div>
+            {/* Optional subtle overlay for depth */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none" />
           </div>
 
           {/* Text Content */}
@@ -91,27 +85,26 @@ function ImageSection({
 }
 
 export default function MiddleSection() {
-  // Test with absolute paths first
-  const images = {
-    mission: '/about/image3.png', // From public folder
-    journey: '/about/image1.png',
-  };
-
   return (
     <div className="relative min-h-screen">
-      {/* Debug: Show image paths */}
-      <div className="fixed bottom-4 left-4 bg-black/80 text-white p-3 rounded-lg text-xs z-50">
-        <p>Image 1: {images.mission}</p>
-        <p>Image 2: {images.journey}</p>
-      </div>
+      {/* Add global smooth scroll CSS */}
+      <style jsx global>{`
+        html {
+          scroll-behavior: smooth;
+        }
+        * {
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+      `}</style>
       
       <ImageSection
-        imageSrc={images.mission}
+        imageSrc="/about/image3.png"
         title="Our Mission"
         description="At Palm Lotus Tours, our mission is to deliver end-to-end, personalized travel experiences across Sri Lanka. From the moment our guests reach us until their departure, we carefully understand their preferences, interests, and travel style to design tailor-made journeys that offer comfort, safety, cultural authenticity, and unforgettable memories."
         reverse={false}
         bgColor="bg-neutral-900"
-        movementDistance={60}
+        movementDistance={60} // Slight movement
         textColor={{
           title: "text-gray-100",
           body: "text-gray-400"
@@ -119,12 +112,12 @@ export default function MiddleSection() {
       />
       
       <ImageSection
-        imageSrc={images.journey}
+        imageSrc="/about/image1.png"
         title="Our Journey"
         description="Discover authentic Sri Lankan experiences through carefully curated journeys. From ancient cultural sites to breathtaking natural wonders, we connect you with the heart and soul of this beautiful island. Experience luxury travel that respects local communities and preserves natural beauty."
         reverse={true}
         bgColor="bg-neutral-50"
-        movementDistance={100}
+        movementDistance={100} // More movement for contrast
         textColor={{
           title: "text-neutral-900",
           body: "text-neutral-600"
@@ -132,4 +125,4 @@ export default function MiddleSection() {
       />
     </div>
   );
-} 
+}
