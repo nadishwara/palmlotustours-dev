@@ -55,7 +55,7 @@ export default function NavigationBar() {
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative w-12 h-9 md:w-16 md:h-12">
             <Image
-              src="/Palm-Lotus-Logo-Square-.webp"
+              src="/Palm-Lotus-Logo-Square.webp"
               alt="Palm Lotus Tours Logo"
               fill
               className="object-contain"

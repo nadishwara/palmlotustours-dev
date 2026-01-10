@@ -1,8 +1,8 @@
 import React from 'react'
 
-export default function SectionOne() {
+export default function TopSection() {
   return (
-    <section className='relative var(--text-base) font-extralight bg-gradient-to-b from-amber-50 via-white to-amber-50/30 py-8 sm:py-12 md:py-16 lg:py-20'>
+    <section className='relative var(--text-base) font-extralight bg-neutral-50 py-8 sm:py-12 md:py-16 lg:py-20'>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-center">
           <div className="w-full max-w-2xl">

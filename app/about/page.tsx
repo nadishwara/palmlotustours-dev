@@ -1,17 +1,36 @@
 "use client";
 
 import HeroSection from "../components/about/HeroSection";
-import SectionOne from "../components/about/section-one";
+import MiddleSection from "../components/about/middleSection";
+import TopSection from "../components/about/topSection";
 
+interface SectionWrapperProps {
+  children: React.ReactNode;
+  className?: string;
+}
 
+function SectionWrapper({ children, className }: SectionWrapperProps) {
+  return (
+    <div className={`section-wrapper ${className || ''}`} data-wrapper="true">
+      {children}
+    </div>
+  );
+}
 
 export default function About() {
-
   return (
-    <main>
+    <main aria-label="About page content">
+      <SectionWrapper>
         <HeroSection />
-
-        <SectionOne />
+      </SectionWrapper>
+       
+      <SectionWrapper>
+        <TopSection />
+      </SectionWrapper>
+      
+      <SectionWrapper className="middle-section-special">
+        <MiddleSection />
+      </SectionWrapper>
     </main>
-  )
+  );
 }
